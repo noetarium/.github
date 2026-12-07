@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="24" viewBox="0 0 960 24" aria-hidden="true" focusable="false">
+  <!-- Noetarium ornamental divider. Decorative, nonrepresentational; not a logo or emblem. Proposed; colors from identity v1. -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M120 12H464M496 12H840" stroke="#858D9D" stroke-width="0.8"/>
+    <polygon points="484.95,16.95 475.05,16.95 475.05,7.05 484.95,7.05" stroke="#17297A" stroke-width="1"/>
+    <polygon points="487.00,12.00 480.00,19.00 473.00,12.00 480.00,5.00" stroke="#17297A" stroke-width="1"/>
+  </g>
+</svg>

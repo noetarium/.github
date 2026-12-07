@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Noetarium design system demonstrator</title>
+  <meta name="description" content="A local demonstrator of Noetarium's provisional design tokens and documentation stylesheet.">
+  <link rel="stylesheet" href="../palettes/palettes.css">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/noetarium.css">
+  <style>
+    /* Demo-only layout helpers. Not part of the shared stylesheet. */
+    .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--noe-space-3); padding: 0; list-style: none; }
+    .demo-swatches li { margin: 0; font-size: var(--noe-text-xs); }
+    .demo-swatches span[aria-hidden] { display: block; height: 3rem; margin-bottom: var(--noe-space-1); border: 1px solid var(--noe-color-border); }
+    .demo-swatches code { font-size: var(--noe-text-xs); }
+    .demo-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0; margin-block: var(--noe-space-5); border: 1px solid var(--noe-color-rule); }
+    .demo-themes > section { padding: var(--noe-space-5); }
+    .demo-themes h3 { margin-top: 0; }
+    .demo-toolbar { display: flex; align-items: center; justify-content: center; gap: var(--noe-space-2); padding: var(--noe-space-3); font-size: var(--noe-text-sm); color: var(--noe-color-text-muted); }
+    .demo-toolbar button {
+      font: inherit; color: var(--noe-color-text); background: transparent; cursor: pointer;
+      border: 1px solid var(--noe-color-border); border-radius: var(--noe-radius-1); padding: var(--noe-space-1) var(--noe-space-3);
+    }
+    .demo-toolbar button[aria-pressed="true"] { background: var(--noe-color-interactive); color: var(--noe-color-interactive-text); border-color: var(--noe-color-interactive); }
+    .demo-toolbar[hidden] { display: none; }
+    .demo-family { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--noe-space-5); margin-block: var(--noe-space-5); }
+    .demo-family section { text-align: center; }
+    .demo-family h3 { margin: 0; font-family: var(--noe-font-display); font-weight: var(--noe-weight-medium); font-size: var(--noe-text-lg); }
+    .demo-family .noe-emblem { margin-inline: auto; }
+    .demo-family .noe-accent-rule { margin-inline: auto; }
+    .demo-family p { margin: 0; font-size: var(--noe-text-sm); color: var(--noe-color-text-muted); }
+    .demo-field { padding: var(--noe-space-5); margin-block: var(--noe-space-5); max-width: var(--noe-measure); }
+    .demo-field p { margin: 0; }
+  </style>
+</head>
+<body class="noe-page">
+  <a class="noe-skip-link" href="#main">Skip to content</a>
+
+  <header class="noe-masthead">
+    <img class="noe-emblem noe-emblem--lg" src="../assets/logos/512/noetarium.png" width="512" height="512" alt="Noetarium emblem: a silver arch framing a radiant horizon, flanked by crystals, with a hammer and anvil below and an eight-pointed star above, on an ultramarine ground.">
+    <span class="noe-eyebrow">Design system demonstrator · identity v1.0.0</span>
+    <h1>Noetarium</h1>
+    <p class="noe-motto">
+      <span lang="grc">Φαντασίᾳ ζητοῦμεν</span>
+    </p>
+  </header>
+
+  <nav class="noe-nav" aria-label="Sections">
+    <ul>
+      <li><a href="#typography" aria-current="page">Typography</a></li>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#family">Emblems</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#themes">Themes</a></li>
+    </ul>
+  </nav>
+
+  <!-- Progressive enhancement: the page follows the system theme without JavaScript.
+       The toolbar only appears when the script runs. -->
+  <div class="demo-toolbar noe-no-print" id="theme-toolbar" role="group" aria-label="Theme" hidden>
+    <span id="theme-label">Theme:</span>
+    <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+    <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+  </div>
+
+  <main id="main" class="noe-main">
+    <article class="noe-prose">
+      <p class="noe-lede">This page demonstrates Noetarium's approved emblems and palette (identity v1.0.0) with the proposed design tokens and documentation stylesheet. It is a local preview only; it is not deployed, and it loads no external resources.</p>
+
+      <h2 id="typography">Typography</h2>
+      <p>Headings are set in a scholarly serif, body text in a humanist sans-serif, and technical material in a monospace face. Where the preferred fonts are not installed or self-hosted, the system fallbacks in <code>tokens.css</code> apply.</p>
+
+      <h3>Greek, mathematics and symbols</h3>
+      <p>The motto, <span lang="grc">Φαντασίᾳ ζητοῦμεν</span>, uses polytonic Greek: the iota subscript in <span lang="grc">ᾳ</span> and the circumflex in <span lang="grc">οῦ</span> must render as single, correctly placed marks.</p>
+      <p>Inline notation: for every <span class="noe-math">ε &gt; 0</span> there exists <span class="noe-math">δ &gt; 0</span> such that <span class="noe-math">|x − a| &lt; δ ⇒ |f(x) − L| &lt; ε</span>. Other symbols: ∑ ∏ ∫ ∂ ∇ ∞ ≈ ≠ ≤ ≥ ∈ ∉ ⊂ ∪ ∩ ℝ ℂ ℕ → ↦ ⟨ψ|φ⟩.</p>
+
+      <h4>A fourth-level heading</h4>
+      <p>Longer documents should read comfortably. The prose column is limited to about sixty-eight characters, and paragraphs use a line height of 1.6. <a href="#color">Links are underlined</a>, so color is never the only cue. <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.2 AA is the target.</p>
+
+      <blockquote>
+        <p>A quotation is set in the display face, indented, with a hairline at its leading edge.</p>
+        <footer>Sample attribution</footer>
+      </blockquote>
+
+      <hr class="noe-rule" aria-hidden="true">
+
+      <h2 id="color">Color</h2>
+      <p>The canonical palette (approved) is shared by all five emblems: ultramarine ground, highlight and silver, with one accent per emblem. Supporting neutrals for page surfaces are proposed.</p>
+      <ul class="demo-swatches" aria-label="Canonical palette">
+        <li><span aria-hidden="true" style="background: var(--noetarium-background)"></span>Ultramarine <code>#17297A</code></li>
+        <li><span aria-hidden="true" style="background: var(--noetarium-highlight)"></span>Highlight <code>#DDE1E8</code></li>
+        <li><span aria-hidden="true" style="background: var(--noetarium-silver)"></span>Silver <code>#AFB8C4</code></li>
+        <li><span aria-hidden="true" style="background: var(--noetarium-accent)"></span>Ultramarine &amp; Silver <code>#8B99B4</code></li>
+        <li><span aria-hidden="true" style="background: var(--eidonaut-accent)"></span>Byzantine Silver <code>#9181B8</code></li>
+        <li><span aria-hidden="true" style="background: var(--dialektikon-accent)"></span>Ultramarine &amp; Champagne <code>#C3A477</code></li>
+        <li><span aria-hidden="true" style="background: var(--keimelion-accent)"></span>Glacial Silver <code>#83B8CF</code></li>
+        <li><span aria-hidden="true" style="background: var(--mnemon-accent)"></span>Patinated Silver <code>#659F95</code></li>
+      </ul>
+      <ul class="demo-swatches" aria-label="Supporting neutrals">
+        <li><span aria-hidden="true" style="background: var(--noe-palette-midnight-ink)"></span>Midnight ink <code>#10131D</code></li>
+        <li><span aria-hidden="true" style="background: var(--noe-palette-deep-indigo)"></span>Deep indigo <code>#181F33</code></li>
+        <li><span aria-hidden="true" style="background: var(--noe-palette-ivory)"></span>Warm ivory <code>#F4F1E8</code></li>
+        <li><span aria-hidden="true" style="background: var(--noe-palette-deep-ink)"></span>Deep ink <code>#192030</code></li>
+      </ul>
+
+      <div class="noe-table-scroll">
+        <table>
+          <caption>Selected semantic tokens and their contrast</caption>
+          <thead>
+            <tr><th scope="col">Token</th><th scope="col">Role</th><th scope="col">Dark</th><th scope="col">Light</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--noe-color-text</code></td><td>Body text</td><td>14.1 : 1</td><td>14.4 : 1</td></tr>
+            <tr><td><code>--noe-color-text-muted</code></td><td>Secondary text</td><td>9.3 : 1</td><td>7.0 : 1</td></tr>
+            <tr><td><code>--noe-color-link</code></td><td>Links</td><td>8.7 : 1</td><td>11.4 : 1</td></tr>
+            <tr><td><code>--noe-color-focus</code></td><td>Focus indicator</td><td>7.7 : 1</td><td>11.4 : 1</td></tr>
+            <tr><td><code>--noe-color-on-brand</code></td><td>Text on ultramarine</td><td colspan="2">9.8 : 1 in both themes</td></tr>
+            <tr><td><code>--noe-color-border</code></td><td>Control borders</td><td>3.1 : 1</td><td>4.0 : 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="family">Emblems and accents</h2>
+      <p>Each emblem has its own accent. Setting <code>data-brand</code> on a section switches the accent used for its ornament and accent rule; text and links keep the shared colors.</p>
+    </article>
+
+    <div class="demo-family">
+      <section data-brand="eidonaut" aria-labelledby="fam-byz">
+        <img class="noe-emblem noe-emblem--md" src="../assets/logos/256/eidonaut.png" width="256" height="256" alt="Emblem: a wireframe cube over a mathematical surface and perspective grid, beneath an eight-pointed star.">
+        <h3 id="fam-byz">Byzantine Silver</h3><hr class="noe-accent-rule" aria-hidden="true">
+      </section>
+      <section data-brand="dialektikon" aria-labelledby="fam-cha">
+        <img class="noe-emblem noe-emblem--md" src="../assets/logos/256/dialektikon.png" width="256" height="256" alt="Emblem: two intersecting circles around a faceted central star, beneath an eight-pointed star.">
+        <h3 id="fam-cha">Ultramarine &amp; Champagne</h3><hr class="noe-accent-rule" aria-hidden="true">
+      </section>
+      <section data-brand="keimelion" aria-labelledby="fam-gla">
+        <img class="noe-emblem noe-emblem--md" src="../assets/logos/256/keimelion.png" width="256" height="256" alt="Emblem: a cabinet of curiosities around a central crystal, beneath an eight-pointed star.">
+        <h3 id="fam-gla">Glacial Silver</h3><hr class="noe-accent-rule" aria-hidden="true">
+      </section>
+      <section data-brand="mnemon" aria-labelledby="fam-pat">
+        <img class="noe-emblem noe-emblem--md" src="../assets/logos/256/mnemon.png" width="256" height="256" alt="Emblem: an hourglass within nested frames above an open book, beneath an eight-pointed star.">
+        <h3 id="fam-pat">Patinated Silver</h3><hr class="noe-accent-rule" aria-hidden="true">
+      </section>
+    </div>
+
+    <div class="noe-brand-field demo-field">
+      <p><strong>Brand field.</strong> Highlight text on the ultramarine ground of the emblems, at 9.8 : 1. <a href="#family">Links stay legible</a>, and <small>secondary text uses silver</small>.</p>
+    </div>
+
+    <article class="noe-prose">
+      <h2 id="components">Components</h2>
+
+      <h3>Code</h3>
+      <p>Inline code looks like <code>tokens.css</code>; keys look like <kbd>Tab</kbd>.</p>
+<pre tabindex="0" aria-label="Example code"><code><span class="token comment"># Count lattice points inside a circle of radius r</span>
+<span class="token keyword">def</span> <span class="token function">lattice_points</span><span class="token punctuation">(</span>r<span class="token punctuation">:</span> <span class="token class-name">int</span><span class="token punctuation">)</span> <span class="token punctuation">-&gt;</span> <span class="token class-name">int</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token function">sum</span><span class="token punctuation">(</span><span class="token number">1</span> <span class="token keyword">for</span> x <span class="token keyword">in</span> <span class="token function">range</span><span class="token punctuation">(</span><span class="token operator">-</span>r<span class="token punctuation">,</span> r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+                 <span class="token keyword">for</span> y <span class="token keyword">in</span> <span class="token function">range</span><span class="token punctuation">(</span><span class="token operator">-</span>r<span class="token punctuation">,</span> r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">if</span> x<span class="token operator">*</span>x <span class="token operator">+</span> y<span class="token operator">*</span>y <span class="token operator">&lt;=</span> r<span class="token operator">*</span>r<span class="token punctuation">)</span>
+
+<span class="token function">print</span><span class="token punctuation">(</span><span class="token string">"N(10) ="</span><span class="token punctuation">,</span> <span class="token function">lattice_points</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+
+      <h3>Callouts</h3>
+      <aside class="noe-callout" aria-label="Note">
+        <p class="noe-callout-title">Note</p>
+        <p>The label carries the meaning; the colored rule only reinforces it.</p>
+      </aside>
+      <aside class="noe-callout noe-callout--warning" aria-label="Warning">
+        <p class="noe-callout-title">Warning</p>
+        <p>The functional tokens are proposed and may change; the brand palette is approved.</p>
+      </aside>
+      <aside class="noe-callout noe-callout--success" aria-label="Success">
+        <p class="noe-callout-title">Verified</p>
+        <p>All text tokens meet WCAG 2.2 AA contrast in both themes.</p>
+      </aside>
+      <aside class="noe-callout noe-callout--danger" aria-label="Caution">
+        <p class="noe-callout-title">Do not</p>
+        <p>Do not use ultramarine itself for text on the dark background, or an accent for text anywhere.</p>
+      </aside>
+
+      <h3>Figures</h3>
+      <figure>
+        <svg class="noe-diagram" viewBox="0 0 320 200" width="320" height="200" role="img" aria-labelledby="fig1-title">
+          <title id="fig1-title">A circle inscribed in a square, with an eight-pointed star formed by two overlapping squares at its center</title>
+          <rect class="noe-stroke" x="60" y="20" width="160" height="160"/>
+          <circle class="noe-stroke-accent" cx="140" cy="100" r="80"/>
+          <rect class="noe-fill-accent noe-stroke-accent" x="110" y="70" width="60" height="60"/>
+          <rect class="noe-fill-accent noe-stroke-accent" x="110" y="70" width="60" height="60" transform="rotate(45 140 100)"/>
+          <line class="noe-stroke" x1="140" y1="100" x2="220" y2="100" stroke-dasharray="3 3"/>
+          <text x="232" y="104">r</text>
+        </svg>
+        <figcaption><span class="noe-figure-label">Figure 1.</span> Diagrams drawn as inline SVG follow the active theme through the <code>.noe-diagram</code> classes.</figcaption>
+      </figure>
+
+      <h3>Lists and footnotes</h3>
+      <ol>
+        <li>Prefer typography and proportion to decoration.<sup id="fnref1"><a href="#fn1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></li>
+        <li>Use ornament sparingly, and never in place of content.</li>
+        <li>Keep essential information in text.</li>
+      </ol>
+
+      <section class="noe-footnotes" role="doc-endnotes" aria-label="Footnotes">
+        <ol>
+          <li id="fn1">The proportions of fine academic printing are the model, not its period details. <a href="#fnref1" role="doc-backlink" aria-label="Back to reference 1">↩</a></li>
+        </ol>
+      </section>
+
+      <h2 id="themes">Themes side by side</h2>
+      <p>Each panel below forces a theme with <code>data-theme</code>, independent of the page's theme. No JavaScript is involved.</p>
+    </article>
+
+    <div class="demo-themes">
+      <section data-theme="dark" aria-label="Dark theme sample" class="noe-prose">
+        <span class="noe-eyebrow">Dark</span>
+        <h3>The dark academic reading</h3>
+        <p>Highlight text on midnight ink, with <a href="#themes">periwinkle links</a> and accent ornament.</p>
+        <hr class="noe-rule" aria-hidden="true">
+        <p><code>--noe-color-bg</code></p>
+      </section>
+      <section data-theme="light" aria-label="Light theme sample" class="noe-prose">
+        <span class="noe-eyebrow">Light</span>
+        <h3>The printed-page reading</h3>
+        <p>Deep ink on warm ivory, with <a href="#themes">ultramarine links</a> and ultramarine ornament.</p>
+        <hr class="noe-rule" aria-hidden="true">
+        <p><code>--noe-color-bg</code></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="noe-footer">
+    <p>Noetarium design resources · identity v1.0.0 · <a href="../README.md">About these resources</a></p>
+  </footer>
+
+  <script>
+    // Demo-only theme switcher. The stylesheets do not depend on it.
+    (function () {
+      var root = document.documentElement;
+      var bar = document.getElementById('theme-toolbar');
+      var buttons = bar.querySelectorAll('button[data-set-theme]');
+      function apply(choice) {
+        if (choice === 'system') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', choice);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setTheme === choice)); });
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.setTheme); }); });
+      var initial = new URLSearchParams(location.search).get('theme');
+      if (initial === 'dark' || initial === 'light') apply(initial);
+      bar.hidden = false;
+    })();
+  </script>
+</body>
+</html>

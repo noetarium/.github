@@ -1,0 +1,28 @@
+# SHA-256 of identity v1.0.0 files, with paths relative to brand/.
+# Artwork and palette hashes are the package's own. IDENTITY.md was editorially adapted; its hash is this repository's.
+# Verify from brand/:  grep -v '^#' SHA256SUMS | sha256sum -c
+1cc518d7532b6a2925da317336bb601425ed5d817a86fc31e50f1dbe1add978e  IDENTITY.md
+b6e5f83161f938d1012d141342f3f89fc280a9a7bd80417f5a223987e924dbf6  assets/logos/256/dialektikon.png
+e5d884e3ce9bff184f29102e4ba35bb549c9b35a4ed7c24c1bf95f27a2629ce9  assets/logos/256/eidonaut.png
+f4e715a4fbcd68c65ff2afddc08d2696b519406e0446deed1c1f384842bdf5f4  assets/logos/256/keimelion.png
+a490d5bb32b6186439cfd6705a68df68b09d47f4be31e76619f0bb63cbc9f132  assets/logos/256/mnemon.png
+97703adcab5bbe501be644be274c559dfa467b583183a1b46210d0a58d18f36f  assets/logos/256/noetarium.png
+f83a3e47f4b1f7110c26ea1d8b055578ca6a0878f6db77be44124b2835e7cfc8  assets/logos/512/dialektikon.png
+b0196e88319dd0cd8616221e5fe407873bd577bf8da4fd154a5fc078cc383fd2  assets/logos/512/eidonaut.png
+5c211ffcdfba0bf3dd9bcad306703e905f85ae0a3fe88cfa8b82efcf76c102b4  assets/logos/512/keimelion.png
+469b4f1fdbe65ccf7f551e93d00e66e563fadcc412b1dc741f5d776a226d7dfe  assets/logos/512/mnemon.png
+42de139416623b8643a9410d7a9555444d93d72ad80e069d6dfa059e3bbad0f9  assets/logos/512/noetarium.png
+b11d2820b571fecff6e1f318ac20201426181841461f27dfbed7b5a3b744297f  assets/logos/original/dialektikon.png
+1253212d218cab80e5cebf77dbaf3112974632729e4e9655b2795f6c12d0846e  assets/logos/original/eidonaut.png
+eacd56f946aa30cce87f78bfca7719f2e8eb66b22636c1bfff752fd0ea3dd4f0  assets/logos/original/keimelion.png
+17df9fe4fd5af53961cd9a15c306df5c8005a24ea02b6c7c5aae0a0a8384a526  assets/logos/original/mnemon.png
+902f23aca3255f01679e98136bd6b1e54b02a04128a578aa91917ea8b8ed681a  assets/logos/original/noetarium.png
+c9abe949ca5243e28f0436b66932333e71b2e50d2a567f1aad8b635870623ead  assets/logos/svg-draft/dialektikon.svg
+b64f2d190a13c5056367cad7fb125f11421857567366fdd6a8f406ba1c7b007d  assets/logos/svg-draft/eidonaut.svg
+887c26f8041e8bb0f79c7487900fa4fc3d1bd21c08816eacd7863d26ad2e61de  assets/logos/svg-draft/keimelion.svg
+2d4bd6ac75e9beb84487424804c81c8d2d6da468e8a3d1269733299702742bc6  assets/logos/svg-draft/mnemon.svg
+967c744aa82499ee5d016720861ab9c43a0823470885d2776d0e51740ecc6b42  assets/logos/svg-draft/noetarium.svg
+c1115ad599d6f3746a03da8dd17b483aa568794ba37cf3c2cbda30334d0e9608  palettes/editorial.css
+ae71474e802b20781a87a67c005dc511f693143e17fee58344c0bb7e417d84a1  palettes/palettes.css
+70923ca8445187fcf94afae0033e08c8750994bf73579a9e1916c72c6b28e346  palettes/palettes.json
+300d67dd887e80a53195a5d6d917dbd21e71933b37b66756401f8fb0e50b20dd  palettes/palettes.yaml

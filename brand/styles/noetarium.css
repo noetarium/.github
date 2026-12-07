@@ -1,0 +1,545 @@
+/*
+ * Noetarium documentation stylesheet
+ * brand/styles/noetarium.css
+ *
+ * An opt-in base for documentation and organization-controlled pages.
+ * Status: PROPOSED layout and component defaults. Brand colors come from the
+ * approved identity v1 palette through tokens.css.
+ * Load order: ../palettes/palettes.css, tokens.css, then this file.
+ *
+ * Scope
+ *   Nothing here applies unless you use the classes below. There is no global
+ *   reset. Element styles apply only inside .noe-prose. Selectors are wrapped
+ *   in :where() so they have zero specificity and are easy to override.
+ *
+ *   .noe-page        page frame (put on <body>): background, text, font
+ *   .noe-masthead    centered title block with motto
+ *   .noe-nav         quiet horizontal navigation
+ *   .noe-main        main column with comfortable width
+ *   .noe-prose       long-form content: headings, text, lists, tables, code…
+ *   .noe-callout     scholarly note; modifiers --note --warning --success --danger
+ *   .noe-rule        ornamental divider (also <hr class="noe-rule">)
+ *   .noe-figure      framed figure with caption
+ *   .noe-footnotes   footnote list
+ *   .noe-motto       Greek motto (no translation or transliteration)
+ *   .noe-eyebrow     small capitals label
+ *   .noe-footer      page footer
+ *   .noe-emblem      approved emblem image with clear space (sizes --sm --md --lg)
+ *   .noe-brand-field ultramarine band with highlight text, as in the emblems
+ *   .noe-accent-rule short rule in the current accent
+ *
+ * No JavaScript is required.
+ */
+
+/* ---------------------------------------------------------------------- */
+/* Page frame                                                              */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-page) {
+  margin: 0;
+  background-color: var(--noe-color-bg);
+  color: var(--noe-color-text);
+  font-family: var(--noe-font-body);
+  font-size: var(--noe-text-base);
+  line-height: var(--noe-leading-body);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Theme-scoped blocks (data-theme on a section) also get their own surface. */
+:where(.noe-page [data-theme]) {
+  background-color: var(--noe-color-bg);
+  color: var(--noe-color-text);
+}
+
+:where(.noe-page) ::selection {
+  background-color: var(--noe-color-selection);
+  color: var(--noe-color-text);
+}
+
+:where(.noe-page) :focus-visible {
+  outline: var(--noe-focus-ring);
+  outline-offset: var(--noe-focus-offset);
+}
+
+:where(.noe-skip-link) {
+  position: absolute;
+  left: var(--noe-space-4);
+  top: -100%;
+  padding: var(--noe-space-2) var(--noe-space-4);
+  background: var(--noe-color-interactive);
+  color: var(--noe-color-interactive-text);
+  font-weight: var(--noe-weight-semibold);
+  z-index: 10;
+}
+:where(.noe-skip-link):focus { top: var(--noe-space-4); }
+
+:where(.noe-main) {
+  box-sizing: border-box;
+  max-width: calc(var(--noe-width-content) + 2 * var(--noe-gutter));
+  margin-inline: auto;
+  padding: var(--noe-space-6) var(--noe-gutter) var(--noe-space-8);
+}
+
+:where(.noe-wide) {
+  max-width: var(--noe-width-wide);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Masthead, motto, navigation, footer                                     */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-masthead) {
+  text-align: center;
+  padding: var(--noe-space-8) var(--noe-gutter) var(--noe-space-6);
+  border-bottom: var(--noe-border-hairline) solid var(--noe-color-rule);
+}
+
+:where(.noe-masthead) :where(h1, .noe-title) {
+  margin: 0;
+  font-family: var(--noe-font-display);
+  font-size: var(--noe-text-display);
+  font-weight: var(--noe-weight-regular);
+  line-height: var(--noe-leading-tight);
+  letter-spacing: 0.02em;
+  color: var(--noe-color-heading);
+}
+
+:where(.noe-eyebrow) {
+  display: block;
+  font-family: var(--noe-font-body);
+  font-size: var(--noe-text-xs);
+  font-weight: var(--noe-weight-semibold);
+  letter-spacing: var(--noe-tracking-caps);
+  text-transform: uppercase;
+  color: var(--noe-color-text-muted);
+}
+
+:where(.noe-motto) {
+  margin: var(--noe-space-4) 0 0;
+  font-family: var(--noe-font-display);
+}
+:where(.noe-motto) :where([lang="grc"], .noe-motto-original) {
+  display: block;
+  font-family: var(--noe-font-greek);
+  font-size: var(--noe-text-xl);
+  color: var(--noe-color-heading-accent);
+  letter-spacing: 0.03em;
+}
+:where(.noe-nav) {
+  border-bottom: var(--noe-border-hairline) solid var(--noe-color-rule);
+}
+:where(.noe-nav) :where(ul) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--noe-space-2) var(--noe-space-6);
+  margin: 0;
+  padding: var(--noe-space-3) var(--noe-gutter);
+  list-style: none;
+}
+:where(.noe-nav) :where(a) {
+  display: inline-block;
+  padding-block: var(--noe-space-1);
+  font-size: var(--noe-text-sm);
+  letter-spacing: 0.04em;
+  color: var(--noe-color-text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+:where(.noe-nav) :where(a:hover) {
+  color: var(--noe-color-link-hover);
+  border-bottom-color: currentColor;
+}
+:where(.noe-nav) :where(a[aria-current="page"]) {
+  color: var(--noe-color-text);
+  border-bottom-color: var(--noe-color-ornament);
+}
+
+:where(.noe-footer) {
+  padding: var(--noe-space-6) var(--noe-gutter) var(--noe-space-7);
+  border-top: var(--noe-border-hairline) solid var(--noe-color-rule);
+  text-align: center;
+  font-size: var(--noe-text-sm);
+  color: var(--noe-color-text-muted);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Prose                                                                   */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-prose) {
+  max-width: var(--noe-measure);
+  hanging-punctuation: first;
+}
+
+:where(.noe-prose) > :where(* + *) {
+  margin-block-start: var(--noe-space-4);
+}
+:where(.noe-prose) :where(p, ul, ol, dl, blockquote, pre, table, figure) {
+  margin-block: 0;
+}
+:where(.noe-prose) > :where(* + p, * + ul, * + ol, * + dl, * + blockquote, * + pre, * + table, * + figure, * + .noe-callout) {
+  margin-block-start: var(--noe-space-4);
+}
+
+/* Headings: scholarly serif, quiet hierarchy. */
+:where(.noe-prose) :where(h1, h2, h3, h4) {
+  font-family: var(--noe-font-display);
+  font-weight: var(--noe-weight-medium);
+  line-height: var(--noe-leading-tight);
+  color: var(--noe-color-heading);
+  text-wrap: balance;
+  margin-block: 0;
+}
+:where(.noe-prose) :where(h1) { font-size: var(--noe-text-3xl); font-weight: var(--noe-weight-regular); }
+:where(.noe-prose) :where(h2) {
+  font-size: var(--noe-text-2xl);
+  padding-block-end: var(--noe-space-2);
+  border-bottom: var(--noe-border-hairline) solid var(--noe-color-rule);
+}
+:where(.noe-prose) :where(h3) { font-size: var(--noe-text-xl); }
+:where(.noe-prose) :where(h4) {
+  font-family: var(--noe-font-body);
+  font-size: var(--noe-text-sm);
+  font-weight: var(--noe-weight-semibold);
+  letter-spacing: var(--noe-tracking-caps);
+  text-transform: uppercase;
+  color: var(--noe-color-text-muted);
+}
+:where(.noe-prose) > :where(* + h2) { margin-block-start: var(--noe-space-7); }
+:where(.noe-prose) > :where(* + h3) { margin-block-start: var(--noe-space-6); }
+:where(.noe-prose) > :where(* + h4) { margin-block-start: var(--noe-space-5); }
+:where(.noe-prose) > :where(h2, h3, h4) + :where(*) { margin-block-start: var(--noe-space-3); }
+
+:where(.noe-prose) :where(.noe-lede) {
+  font-family: var(--noe-font-display);
+  font-size: var(--noe-text-lg);
+  line-height: var(--noe-leading-snug);
+  color: var(--noe-color-text);
+}
+
+:where(.noe-prose) :where(p) { text-wrap: pretty; }
+
+/* Links: underlined by default so color is not the only cue. */
+:where(.noe-prose, .noe-footer, .noe-callout) :where(a) {
+  color: var(--noe-color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+:where(.noe-prose, .noe-footer, .noe-callout) :where(a:visited) { color: var(--noe-color-link-visited); }
+:where(.noe-prose, .noe-footer, .noe-callout) :where(a:hover) {
+  color: var(--noe-color-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Lists */
+:where(.noe-prose) :where(ul, ol) { padding-inline-start: 1.5em; }
+:where(.noe-prose) :where(li + li) { margin-block-start: var(--noe-space-1); }
+:where(.noe-prose) :where(li)::marker { color: var(--noe-color-ornament); }
+:where(.noe-prose) :where(ol) > :where(li)::marker { font-family: var(--noe-font-display); }
+:where(.noe-prose) :where(dt) { font-weight: var(--noe-weight-semibold); }
+:where(.noe-prose) :where(dd) { margin-inline-start: 1.5em; color: var(--noe-color-text-muted); }
+
+/* Quotations */
+:where(.noe-prose) :where(blockquote) {
+  padding: var(--noe-space-1) 0 var(--noe-space-1) var(--noe-space-5);
+  border-inline-start: 2px solid var(--noe-color-ornament);
+  font-family: var(--noe-font-display);
+  font-size: var(--noe-text-lg);
+  line-height: var(--noe-leading-snug);
+  font-style: italic;
+}
+:where(.noe-prose) :where(blockquote footer, blockquote cite) {
+  display: block;
+  margin-top: var(--noe-space-2);
+  font-family: var(--noe-font-body);
+  font-size: var(--noe-text-sm);
+  font-style: normal;
+  color: var(--noe-color-text-muted);
+}
+
+/* Greek and mathematics */
+:where(.noe-page) :where([lang="grc"], [lang="el"]) { font-family: var(--noe-font-greek); }
+:where(.noe-page) :where(math, .noe-math) { font-family: var(--noe-font-math); }
+
+/* Small text */
+:where(.noe-prose) :where(small, .noe-muted) { color: var(--noe-color-text-muted); }
+:where(.noe-prose) :where(abbr[title]) { text-decoration: underline dotted; cursor: help; }
+
+/* Code */
+:where(.noe-prose, .noe-callout, .noe-figure) :where(code, kbd, samp, pre) {
+  font-family: var(--noe-font-mono);
+  font-size: 0.9em;
+  font-variant-ligatures: none;
+}
+:where(.noe-prose, .noe-callout) :where(:not(pre) > code, kbd) {
+  padding: 0.1em 0.3em;
+  border-radius: var(--noe-radius-1);
+  background: var(--noe-color-code-bg);
+  border: var(--noe-border-hairline) solid var(--noe-color-code-border);
+}
+:where(.noe-prose) :where(pre) {
+  overflow-x: auto;
+  padding: var(--noe-space-4) var(--noe-space-5);
+  border: var(--noe-border-hairline) solid var(--noe-color-code-border);
+  border-inline-start: 2px solid var(--noe-color-accent-soft);
+  border-radius: var(--noe-radius-1);
+  background: var(--noe-color-code-bg);
+  color: var(--noe-color-code-text);
+  line-height: 1.55;
+  tab-size: 4;
+}
+:where(.noe-prose) :where(pre:focus-visible) { outline: var(--noe-focus-ring); }
+
+/* Syntax highlighting: maps common class names (highlight.js, Prism, Pygments/Rouge) to tokens. */
+:where(.noe-prose) :where(.hljs-comment, .token.comment, .c, .c1, .cm) { color: var(--noe-syntax-comment); font-style: italic; }
+:where(.noe-prose) :where(.hljs-keyword, .token.keyword, .k, .kd, .kn) { color: var(--noe-syntax-keyword); }
+:where(.noe-prose) :where(.hljs-string, .token.string, .s, .s1, .s2) { color: var(--noe-syntax-string); }
+:where(.noe-prose) :where(.hljs-number, .token.number, .m, .mi, .mf) { color: var(--noe-syntax-number); }
+:where(.noe-prose) :where(.hljs-title, .token.function, .nf) { color: var(--noe-syntax-function); }
+:where(.noe-prose) :where(.hljs-type, .token.class-name, .nc, .kt) { color: var(--noe-syntax-type); }
+:where(.noe-prose) :where(.hljs-punctuation, .token.punctuation, .p) { color: var(--noe-syntax-punctuation); }
+
+/* Tables: ruled, not boxed. */
+:where(.noe-prose) :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--noe-text-sm);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+:where(.noe-prose) :where(caption) {
+  caption-side: top;
+  padding-bottom: var(--noe-space-2);
+  text-align: start;
+  font-family: var(--noe-font-display);
+  font-style: italic;
+  color: var(--noe-color-text-muted);
+}
+:where(.noe-prose) :where(th, td) {
+  padding: var(--noe-space-2) var(--noe-space-3);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: var(--noe-border-hairline) solid var(--noe-color-rule);
+}
+:where(.noe-prose) :where(thead th) {
+  font-size: var(--noe-text-xs);
+  font-weight: var(--noe-weight-semibold);
+  letter-spacing: var(--noe-tracking-caps);
+  text-transform: uppercase;
+  color: var(--noe-color-text-muted);
+  border-top: var(--noe-border-rule) solid var(--noe-color-rule-strong);
+  border-bottom: var(--noe-border-rule) solid var(--noe-color-rule-strong);
+}
+:where(.noe-prose) :where(tbody tr:last-child) > :where(th, td) {
+  border-bottom: var(--noe-border-rule) solid var(--noe-color-rule-strong);
+}
+:where(.noe-table-scroll) { overflow-x: auto; }
+
+/* Horizontal rules */
+:where(.noe-prose) :where(hr:not(.noe-rule)) {
+  height: 0;
+  margin-block: var(--noe-space-7);
+  border: 0;
+  border-top: var(--noe-border-hairline) solid var(--noe-color-rule);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Ornamental divider: hairlines with a small eight-pointed star.          */
+/* Drawn with CSS gradients only; decorative, hidden from assistive tech   */
+/* when used as <hr aria-hidden="true"> or <div role="presentation">.      */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-rule) {
+  --_size: 1.125rem;
+  position: relative;
+  display: block;
+  height: var(--_size);
+  margin: var(--noe-space-7) auto;
+  border: 0;
+  max-width: 24rem;
+  background:
+    linear-gradient(var(--noe-color-rule-strong), var(--noe-color-rule-strong)) left center / calc(50% - var(--_size)) 1px no-repeat,
+    linear-gradient(var(--noe-color-rule-strong), var(--noe-color-rule-strong)) right center / calc(50% - var(--_size)) 1px no-repeat;
+  overflow: visible;
+}
+:where(.noe-rule)::before,
+:where(.noe-rule)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--_size) * 0.6);
+  height: calc(var(--_size) * 0.6);
+  border: 1px solid var(--noe-color-ornament);
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+}
+:where(.noe-rule)::after { transform: translate(-50%, -50%) rotate(45deg); }
+
+/* ---------------------------------------------------------------------- */
+/* Callouts: a labelled margin note, not a card.                          */
+/* The label text carries the meaning; color only reinforces it.          */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-callout) {
+  --_tone: var(--noe-color-note);
+  margin-block: var(--noe-space-5);
+  padding: var(--noe-space-3) var(--noe-space-5);
+  border-inline-start: 3px solid var(--_tone);
+  background: var(--noe-color-surface);
+  border-radius: 0 var(--noe-radius-1) var(--noe-radius-1) 0;
+}
+:where(.noe-callout) > :where(* + *) { margin-block-start: var(--noe-space-2); }
+:where(.noe-callout) > :where(p) { margin-block-end: 0; }
+:where(.noe-callout-title) {
+  display: block;
+  margin: 0;
+  font-size: var(--noe-text-xs);
+  font-weight: var(--noe-weight-semibold);
+  letter-spacing: var(--noe-tracking-caps);
+  text-transform: uppercase;
+  color: var(--_tone);
+}
+:where(.noe-callout--warning) { --_tone: var(--noe-color-warning); }
+:where(.noe-callout--success) { --_tone: var(--noe-color-success); }
+:where(.noe-callout--danger)  { --_tone: var(--noe-color-danger); }
+
+/* ---------------------------------------------------------------------- */
+/* Figures                                                                 */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-figure, .noe-prose figure) {
+  margin-inline: 0;
+  padding: var(--noe-space-4);
+  border: var(--noe-border-hairline) solid var(--noe-color-rule);
+  outline: var(--noe-border-hairline) solid var(--noe-color-rule);
+  outline-offset: 3px; /* fine double frame, as in engraved plates */
+}
+:where(.noe-figure, .noe-prose figure) :where(img, svg, video, canvas) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+:where(.noe-figure, .noe-prose figure) :where(figcaption) {
+  margin-top: var(--noe-space-3);
+  font-size: var(--noe-text-sm);
+  color: var(--noe-color-text-muted);
+  text-align: center;
+}
+:where(.noe-figure, .noe-prose figure) :where(figcaption) :where(.noe-figure-label) {
+  font-family: var(--noe-font-display);
+  font-style: italic;
+  color: var(--noe-color-text);
+}
+
+/* Diagrams drawn as inline SVG can use these classes to follow the theme. */
+:where(.noe-diagram) { color: var(--noe-color-text); }
+:where(.noe-diagram) :where(.noe-stroke) { stroke: var(--noe-color-text-muted); fill: none; }
+:where(.noe-diagram) :where(.noe-stroke-accent) { stroke: var(--noe-color-link); fill: none; }
+:where(.noe-diagram) :where(.noe-fill-accent) { fill: var(--noe-color-accent); fill-opacity: 0.25; }
+:where(.noe-diagram) :where(text) { fill: currentColor; font-family: var(--noe-font-body); font-size: 13px; }
+
+/* ---------------------------------------------------------------------- */
+/* Footnotes                                                               */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-prose) :where(sup a, a.footnote-ref, a[role="doc-noteref"]) {
+  text-decoration: none;
+  font-feature-settings: "sups";
+  padding-inline: 0.1em;
+}
+:where(.noe-footnotes, .noe-prose .footnotes, .noe-prose [role="doc-endnotes"]) {
+  margin-block-start: var(--noe-space-7);
+  padding-block-start: var(--noe-space-4);
+  border-top: var(--noe-border-hairline) solid var(--noe-color-rule);
+  font-size: var(--noe-text-sm);
+  color: var(--noe-color-text-muted);
+}
+:where(.noe-footnotes, .noe-prose .footnotes) :where(ol) { padding-inline-start: 1.5em; }
+
+/* ---------------------------------------------------------------------- */
+/* Emblems and brand fields (identity v1)                                  */
+/* Emblems are raster masters: never recolor, crop, outline or shadow them. */
+/* Clear space is about 8% of the emblem's width.                          */
+/* ---------------------------------------------------------------------- */
+
+:where(.noe-emblem) {
+  --_emblem: 8rem;
+  display: block;
+  inline-size: var(--_emblem);
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  margin: calc(var(--_emblem) * 0.08);
+  object-fit: contain;
+}
+:where(.noe-emblem--sm) { --_emblem: 3rem; }
+:where(.noe-emblem--md) { --_emblem: 5rem; }
+:where(.noe-emblem--lg) { --_emblem: 12rem; }
+:where(.noe-masthead) :where(.noe-emblem) { margin-inline: auto; }
+
+:where(.noe-brand-field) {
+  background: var(--noe-color-brand-field);
+  color: var(--noe-color-on-brand);
+}
+:where(.noe-brand-field) :where(a) { color: var(--noe-color-on-brand); }
+:where(.noe-brand-field) :where(.noe-muted, small) { color: var(--noe-color-on-brand-muted); }
+
+:where(.noe-accent-rule) {
+  inline-size: 4rem;
+  block-size: 0;
+  margin: var(--noe-space-4) 0;
+  border: 0;
+  border-top: 3px solid var(--noe-color-project-accent);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Responsive and preference adjustments                                   */
+/* ---------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  :where(.noe-page) { font-size: 1rem; }
+  :where(.noe-prose) :where(pre) { padding-inline: var(--noe-space-3); }
+  :where(.noe-masthead) { padding-block: var(--noe-space-7) var(--noe-space-5); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.noe-prose, .noe-nav, .noe-footer) :where(a) {
+    transition: color var(--noe-duration-fast) var(--noe-easing),
+                text-decoration-thickness var(--noe-duration-fast) var(--noe-easing);
+  }
+}
+
+@media (forced-colors: active) {
+  :where(.noe-rule)::before, :where(.noe-rule)::after { border-color: CanvasText; }
+  :where(.noe-callout) { border-inline-start-color: CanvasText; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Print: ink on paper, no backgrounds, visible URLs for external links.   */
+/* ---------------------------------------------------------------------- */
+
+@media print {
+  :where(.noe-page), :where(.noe-page [data-theme]) {
+    color-scheme: light;
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  :where(.noe-nav, .noe-skip-link, .noe-no-print) { display: none; }
+  :where(.noe-prose) { max-width: none; }
+  :where(.noe-prose) :where(a[href^="http"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  :where(.noe-prose) :where(pre, blockquote, table, figure, .noe-callout) { break-inside: avoid; }
+  :where(.noe-prose) :where(h2, h3, h4) { break-after: avoid; }
+  :where(.noe-callout, .noe-prose pre) { background: none; }
+}

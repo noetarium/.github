@@ -1,0 +1,35 @@
+/* Optional controlled-site styling; NOT supported as a custom GitHub README stylesheet.
+   Load palettes.css first. All rules scoped to .noetarium-editorial. */
+.noetarium-editorial {
+  color-scheme: light dark;
+  --editorial-surface: #101622;
+  --editorial-text: var(--brand-highlight, #DDE1E8);
+  --editorial-muted: var(--brand-silver, #AFB8C4);
+  --editorial-link: #DDE1E8;
+  --editorial-rule: #67748A;
+  background: var(--editorial-surface);
+  color: var(--editorial-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.noetarium-editorial :is(h1,h2,h3) {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+.noetarium-editorial a { color: var(--editorial-link); text-underline-offset: .2em; }
+.noetarium-editorial :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.noetarium-editorial :is(hr, .editorial-divider) { border: 0; border-top: 1px solid var(--editorial-rule); }
+.noetarium-editorial .brand-mark { width: min(100%, 12rem); height: auto; }
+.noetarium-editorial .brand-accent-rule { border-top: 3px solid var(--brand-accent, #8B99B4); }
+.noetarium-editorial :is(code,pre) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+@media (prefers-color-scheme: light) {
+  .noetarium-editorial {
+    --editorial-surface: #F1F3F6;
+    --editorial-text: #172238;
+    --editorial-muted: #46516A;
+    --editorial-link: #17297A;
+  }
+}

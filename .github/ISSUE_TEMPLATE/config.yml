@@ -1,0 +1,11 @@
+# Default issue template configuration for repositories in the noetarium organization.
+# A repository with any file in its own .github/ISSUE_TEMPLATE/ folder does not use this file
+# or the default forms; it must provide its own.
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/noetarium/.github/blob/main/SECURITY.md
+    about: Do not open a public issue for a vulnerability. If this repository has its own security policy (Security tab), it takes precedence.
+  - name: Getting help
+    url: https://github.com/noetarium/.github/blob/main/SUPPORT.md
+    about: Where to ask questions and how to choose the right repository.

@@ -1,0 +1,223 @@
+/*
+ * Noetarium design tokens
+ * brand/styles/tokens.css
+ *
+ * Framework-independent CSS custom properties for Noetarium's visual identity.
+ *
+ * Status
+ *   Brand colors are APPROVED (identity v1.0.0). They come from the canonical
+ *   palette in brand/palettes/palettes.json, exposed as CSS by
+ *   brand/palettes/palettes.css. Functional colors (text, links, focus, states,
+ *   surfaces), type, spacing and layout tokens remain PROPOSED defaults.
+ *   See brand/DESIGN_GUIDELINES.md and brand/IDENTITY.md.
+ *
+ * Usage
+ *   <link rel="stylesheet" href="palettes.css">  <!-- canonical brand colors -->
+ *   <link rel="stylesheet" href="tokens.css">    <!-- semantic tokens -->
+ *   Then use the semantic tokens (--noe-color-*, --noe-font-*, --noe-space-*).
+ *   Use the palette primitives (--noe-palette-*) only to define new semantic tokens.
+ *   The fallbacks below equal the canonical values, so tokens.css still works on
+ *   its own; brand/tools/check-tokens.py verifies that they stay identical.
+ *
+ * Accents
+ *   Set data-brand="eidonaut" | "dialektikon" | "keimelion" | "mnemon" (or
+ *   "noetarium") on <html> or any element. palettes.css then sets --brand-accent,
+ *   which drives --noe-color-project-accent and dark-theme ornament.
+ *
+ * Themes
+ *   By default the page follows the reader's system preference (light or dark).
+ *   Set data-theme="dark" or data-theme="light" on <html> or on any element to
+ *   force a theme for that subtree. Colors are resolved with light-dark(),
+ *   which follows the CSS color-scheme of the element where a token is used.
+ *   Requires browsers released since 2024 (Baseline: light-dark()).
+ *
+ * This file sets no styles on elements other than color-scheme on :root and
+ * [data-theme]. It is safe to load alongside any framework.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ------------------------------------------------------------------ */
+  /* Canonical brand colors (APPROVED, identity v1.0.0).                 */
+  /* Never edit these values here: change brand/palettes/ instead.      */
+  /* ------------------------------------------------------------------ */
+  --noe-palette-ultramarine:     var(--noetarium-background, #17297A); /* emblem ground; identity color */
+  --noe-palette-highlight:       var(--noetarium-highlight, #DDE1E8);  /* text on ultramarine; dark-theme text */
+  --noe-palette-silver:          var(--noetarium-silver, #AFB8C4);     /* secondary silver */
+  --noe-palette-accent:          var(--noetarium-accent, #8B99B4);     /* Noetarium accent */
+  --noe-palette-project-accent:  var(--brand-accent, #8B99B4);         /* current accent */
+
+  /* ------------------------------------------------------------------ */
+  /* Supporting neutrals (PROPOSED). Functional, derived for contrast.  */
+  /* ------------------------------------------------------------------ */
+  --noe-palette-midnight-ink:    #10131D; /* dark page background */
+  --noe-palette-deep-indigo:     #181F33; /* dark surface */
+  --noe-palette-indigo-950:      #141A2B; /* dark code background */
+  --noe-palette-ultramarine-900: #0E1A52; /* light-theme link hover */
+  --noe-palette-periwinkle-300:  #9DB0EC; /* dark-theme links (text-safe) */
+  --noe-palette-periwinkle-200:  #C4D0F7; /* dark-theme link hover */
+  --noe-palette-pewter:          #858D9D; /* decorative rules */
+  --noe-palette-slate-500:       #6E7687; /* light-theme UI borders */
+  --noe-palette-slate-600:       #5C6477; /* dark-theme UI borders */
+  --noe-palette-slate-700:       #4A5163; /* light-theme secondary text */
+  --noe-palette-ivory:           #F4F1E8; /* light page background */
+  --noe-palette-ivory-200:       #EAE6D9; /* light surface */
+  --noe-palette-ivory-300:       #ECE8DC; /* light code background */
+  --noe-palette-deep-ink:        #192030; /* light-theme text */
+
+  /* State hues: always pair with a text label or icon, never color alone. */
+  --noe-palette-verdigris-light: #2D6B4A;
+  --noe-palette-verdigris-dark:  #7FC8A0;
+  --noe-palette-ochre-light:     #855A10;
+  --noe-palette-ochre-dark:      #E3B86A;
+  --noe-palette-vermilion-light: #A3322B;
+  --noe-palette-vermilion-dark:  #F09A92;
+
+  /* ------------------------------------------------------------------ */
+  /* Semantic color tokens: light-dark(<light value>, <dark value>)      */
+  /* Contrast figures are WCAG 2.2 ratios against --noe-color-bg.        */
+  /* ------------------------------------------------------------------ */
+
+  /* Surfaces */
+  --noe-color-bg:            light-dark(var(--noe-palette-ivory), var(--noe-palette-midnight-ink));
+  --noe-color-surface:       light-dark(var(--noe-palette-ivory-200), var(--noe-palette-deep-indigo));
+  --noe-color-surface-raised: light-dark(#FBF9F3, #1E2740);
+  /* Brand field: an ultramarine band, as in the emblems' ground. Same in both themes. */
+  --noe-color-brand-field:   var(--noe-palette-ultramarine);
+  --noe-color-on-brand:      var(--noe-palette-highlight);                                                /* 9.8 */
+  --noe-color-on-brand-muted: var(--noe-palette-silver);                                                  /* 6.4 */
+
+  /* Text */
+  --noe-color-text:          light-dark(var(--noe-palette-deep-ink), var(--noe-palette-highlight));       /* 14.4 / 14.1 */
+  --noe-color-text-muted:    light-dark(var(--noe-palette-slate-700), var(--noe-palette-silver));         /* 7.0 / 9.3 */
+  --noe-color-heading:       light-dark(var(--noe-palette-deep-ink), var(--noe-palette-highlight));
+  --noe-color-heading-accent: light-dark(var(--noe-palette-ultramarine), var(--noe-palette-silver));      /* 11.4 / 9.3 */
+
+  /* Links and interaction */
+  --noe-color-link:          light-dark(var(--noe-palette-ultramarine), var(--noe-palette-periwinkle-300)); /* 11.4 / 8.7 */
+  --noe-color-link-hover:    light-dark(var(--noe-palette-ultramarine-900), var(--noe-palette-periwinkle-200));
+  --noe-color-link-visited:  light-dark(#4B3C96, #B7A9E8);
+  --noe-color-interactive:          light-dark(var(--noe-palette-ultramarine), var(--noe-palette-periwinkle-300));
+  --noe-color-interactive-text:     light-dark(var(--noe-palette-ivory), var(--noe-palette-midnight-ink));
+  --noe-color-interactive-hover:    light-dark(var(--noe-palette-ultramarine-900), var(--noe-palette-periwinkle-200));
+
+  /* Focus: 3:1 minimum against adjacent colors (WCAG 2.4.13 / 1.4.11). */
+  --noe-color-focus:         light-dark(var(--noe-palette-ultramarine), #8FA4F0);                         /* 11.4 / 7.7 */
+  --noe-focus-width:         3px;
+  --noe-focus-offset:        2px;
+  --noe-focus-ring:          var(--noe-focus-width) solid var(--noe-color-focus);
+
+  /* Brand accents (decorative: never for text or as the only cue).
+     Project accents reach >= 3:1 on the dark background and on the
+     ultramarine field, but not on the light background. */
+  --noe-color-accent:         var(--noe-palette-ultramarine);
+  --noe-color-accent-soft:    var(--noe-palette-accent);
+  --noe-color-silver:         var(--noe-palette-silver);
+  --noe-color-project-accent: var(--noe-palette-project-accent);
+  --noe-color-ornament:       light-dark(var(--noe-palette-ultramarine), var(--noe-palette-project-accent));
+
+  /* Borders and rules */
+  --noe-color-border:        light-dark(var(--noe-palette-slate-500), var(--noe-palette-slate-600));     /* UI borders, >= 3:1 */
+  --noe-color-rule:          light-dark(#C9C5B8, #2E3650);                                               /* decorative hairlines */
+  --noe-color-rule-strong:   var(--noe-palette-pewter);
+
+  /* Code */
+  --noe-color-code-bg:       light-dark(var(--noe-palette-ivory-300), var(--noe-palette-indigo-950));
+  --noe-color-code-text:     var(--noe-color-text);
+  --noe-color-code-border:   var(--noe-color-rule);
+  --noe-syntax-comment:      light-dark(#5B6275, #9097A8);
+  --noe-syntax-keyword:      light-dark(var(--noe-palette-ultramarine), #9DB0EC);
+  --noe-syntax-string:       light-dark(#2D6B4A, #A3D4B5);
+  --noe-syntax-number:       light-dark(#855A10, #E3B86A);
+  --noe-syntax-function:     light-dark(#6A2E8C, #D3B4F0);
+  --noe-syntax-type:         light-dark(#1F5F80, #8CCBE8);
+  --noe-syntax-punctuation:  var(--noe-color-text-muted);
+
+  /* States (each >= 4.5:1 as text on --noe-color-bg) */
+  --noe-color-success:       light-dark(var(--noe-palette-verdigris-light), var(--noe-palette-verdigris-dark));
+  --noe-color-warning:       light-dark(var(--noe-palette-ochre-light), var(--noe-palette-ochre-dark));
+  --noe-color-danger:        light-dark(var(--noe-palette-vermilion-light), var(--noe-palette-vermilion-dark));
+  --noe-color-note:          var(--noe-color-link);
+
+  /* Selection */
+  --noe-color-selection:     light-dark(#CBD5F5, #2B3B73);
+
+  /* ------------------------------------------------------------------ */
+  /* Typography                                                          */
+  /* Fonts are not bundled. Self-host the named OFL fonts to use them;   */
+  /* otherwise the system fallbacks apply. See DESIGN_GUIDELINES.md.     */
+  /* ------------------------------------------------------------------ */
+  --noe-font-display: "EB Garamond", "Palatino Linotype", Palatino, "Book Antiqua",
+                      "Iowan Old Style", "Noto Serif", Georgia, "DejaVu Serif", serif;
+  --noe-font-body:    "Source Sans 3", "Source Sans Pro", system-ui, -apple-system,
+                      "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --noe-font-mono:    "IBM Plex Mono", "JetBrains Mono", "Source Code Pro", ui-monospace,
+                      "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --noe-font-math:    "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans Math", math;
+  /* Polytonic Greek: EB Garamond and Source Sans 3 both cover it. */
+  --noe-font-greek:   "EB Garamond", "GFS Didot", "Palatino Linotype", "Noto Serif", "Gentium Plus", serif;
+
+  /* Type scale: major third (1.25) from a 17px base. */
+  --noe-text-xs:    0.8125rem;  /* 13px: captions minimum */
+  --noe-text-sm:    0.9375rem;  /* 15px */
+  --noe-text-base:  1.0625rem;  /* 17px */
+  --noe-text-lg:    1.3125rem;  /* 21px */
+  --noe-text-xl:    1.625rem;   /* 26px */
+  --noe-text-2xl:   2.0625rem;  /* 33px */
+  --noe-text-3xl:   clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --noe-text-display: clamp(2.75rem, 1.8rem + 4vw, 4.5rem);
+
+  --noe-leading-tight:  1.2;
+  --noe-leading-snug:   1.4;
+  --noe-leading-body:   1.6;
+  --noe-tracking-caps:  0.12em;  /* letter-spacing for small capitals and labels */
+
+  --noe-weight-regular: 400;
+  --noe-weight-medium:  500;
+  --noe-weight-semibold: 600;
+
+  /* ------------------------------------------------------------------ */
+  /* Space, measure, shape                                               */
+  /* ------------------------------------------------------------------ */
+  --noe-space-1: 0.25rem;
+  --noe-space-2: 0.5rem;
+  --noe-space-3: 0.75rem;
+  --noe-space-4: 1rem;
+  --noe-space-5: 1.5rem;
+  --noe-space-6: 2rem;
+  --noe-space-7: 3rem;
+  --noe-space-8: 4rem;
+  --noe-space-9: 6rem;
+
+  --noe-measure:        68ch;   /* comfortable line length for prose */
+  --noe-measure-narrow: 52ch;
+  --noe-width-content:  46rem;  /* main column */
+  --noe-width-wide:     64rem;  /* figures and tables that need room */
+  --noe-gutter:         clamp(1rem, 4vw, 3rem);
+
+  /* Restrained radii: no pills. */
+  --noe-radius-0: 0;
+  --noe-radius-1: 2px;
+  --noe-radius-2: 4px;
+
+  --noe-border-hairline: 1px;
+  --noe-border-rule:     1px;
+
+  /* Motion: used only for color transitions, and only without reduced-motion. */
+  --noe-duration-fast: 120ms;
+  --noe-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Explicit theme overrides, usable on <html> or on any element. */
+[data-theme="dark"]  { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+/* Project scoping: tokens that depend on --brand-accent are re-declared where
+   data-brand is set, because custom properties resolve var() where they are
+   declared, not where they are used. */
+[data-brand] {
+  --noe-palette-project-accent: var(--brand-accent, #8B99B4);
+  --noe-color-project-accent:   var(--noe-palette-project-accent);
+  --noe-color-ornament:         light-dark(var(--noe-palette-ultramarine), var(--noe-palette-project-accent));
+}

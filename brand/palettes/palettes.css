@@ -1,0 +1,20 @@
+/* Noetarium identity v1.0.0 — canonical sRGB tokens. */
+:root {
+  --noetarium-background: #17297A;
+  --noetarium-highlight: #DDE1E8;
+  --noetarium-silver: #AFB8C4;
+  --noetarium-accent: #8B99B4;
+  --eidonaut-accent: #9181B8;
+  --dialektikon-accent: #C3A477;
+  --keimelion-accent: #83B8CF;
+  --mnemon-accent: #659F95;
+  --brand-background: var(--noetarium-background);
+  --brand-highlight: var(--noetarium-highlight);
+  --brand-silver: var(--noetarium-silver);
+  --brand-accent: var(--noetarium-accent);
+}
+[data-brand="noetarium"] { --brand-accent: var(--noetarium-accent); }
+[data-brand="eidonaut"] { --brand-accent: var(--eidonaut-accent); }
+[data-brand="dialektikon"] { --brand-accent: var(--dialektikon-accent); }
+[data-brand="keimelion"] { --brand-accent: var(--keimelion-accent); }
+[data-brand="mnemon"] { --brand-accent: var(--mnemon-accent); }

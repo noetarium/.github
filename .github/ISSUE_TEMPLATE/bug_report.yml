@@ -1,0 +1,73 @@
+name: Bug report
+description: Report something that does not work as documented or expected.
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a problem.
+
+        > [!WARNING]
+        > **Treat this issue as public.** Others may be able to read it. Do not include passwords, tokens, API keys, private data or personal information.
+        > **Do not report security vulnerabilities here.** Follow the repository's security policy instead (see the **Security** tab).
+
+        Please search existing issues, including closed ones, before opening a new one.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps, input or configuration that shows the problem.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead. Include error messages exactly as shown.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: |
+        The version, release or commit you used, and any environment details that matter for this problem
+        (for example operating system, browser, runtime or hardware). Leave out details that are not relevant.
+      placeholder: "Version or commit: "
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, output or screenshots
+      description: |
+        Relevant log output or screenshots. Remove secrets and personal data first.
+        Log text is formatted as code automatically.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that may help, such as whether this worked in an earlier version.
+    validations:
+      required: false

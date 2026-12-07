@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "color_space": "sRGB",
+  "palette_status": "Normative design tokens; original raster artwork has tonal variations and is not guaranteed to match exact hex values.",
+  "projects": {
+    "noetarium": {
+      "display_name": "Noetarium",
+      "palette_name": "Ultramarine & Silver",
+      "colors": {
+        "background": "#17297A",
+        "highlight": "#DDE1E8",
+        "accent": "#8B99B4",
+        "silver": "#AFB8C4"
+      },
+      "symbolism": "Radiant horizon, crystals, eight-pointed star, hammer and anvil",
+      "role_summary": "Umbrella initiative for imaginative inquiry and software projects.",
+      "assets": {
+        "original": "logos/original/noetarium.png",
+        "png_512": "logos/512/noetarium.png",
+        "png_256": "logos/256/noetarium.png",
+        "svg_draft": "logos/svg-draft/noetarium.svg"
+      }
+    },
+    "eidonaut": {
+      "display_name": "Eidonaut",
+      "palette_name": "Byzantine Silver",
+      "colors": {
+        "background": "#17297A",
+        "highlight": "#DDE1E8",
+        "accent": "#9181B8",
+        "silver": "#AFB8C4"
+      },
+      "symbolism": "Wireframe cube, mathematical surface, star, perspective grid",
+      "role_summary": "Exploration and visualization of computational environments.",
+      "assets": {
+        "original": "logos/original/eidonaut.png",
+        "png_512": "logos/512/eidonaut.png",
+        "png_256": "logos/256/eidonaut.png",
+        "svg_draft": "logos/svg-draft/eidonaut.svg"
+      }
+    },
+    "dialektikon": {
+      "display_name": "Dialektikon",
+      "palette_name": "Ultramarine & Champagne",
+      "colors": {
+        "background": "#17297A",
+        "highlight": "#DDE1E8",
+        "accent": "#C3A477",
+        "silver": "#AFB8C4"
+      },
+      "symbolism": "Intersecting circles, faceted star, convergence",
+      "role_summary": "Structured discourse and the exploration of relationships between ideas.",
+      "assets": {
+        "original": "logos/original/dialektikon.png",
+        "png_512": "logos/512/dialektikon.png",
+        "png_256": "logos/256/dialektikon.png",
+        "svg_draft": "logos/svg-draft/dialektikon.svg"
+      }
+    },
+    "keimelion": {
+      "display_name": "Keimelion",
+      "palette_name": "Glacial Silver",
+      "colors": {
+        "background": "#17297A",
+        "highlight": "#DDE1E8",
+        "accent": "#83B8CF",
+        "silver": "#AFB8C4"
+      },
+      "symbolism": "Cabinet of curiosities, artifacts, books, central crystal",
+      "role_summary": "Organization and tracking of physical objects and their locations.",
+      "assets": {
+        "original": "logos/original/keimelion.png",
+        "png_512": "logos/512/keimelion.png",
+        "png_256": "logos/256/keimelion.png",
+        "svg_draft": "logos/svg-draft/keimelion.svg"
+      }
+    },
+    "mnemon": {
+      "display_name": "Mnemon",
+      "palette_name": "Patinated Silver",
+      "colors": {
+        "background": "#17297A",
+        "highlight": "#DDE1E8",
+        "accent": "#659F95",
+        "silver": "#AFB8C4"
+      },
+      "symbolism": "Hourglass, layered frames, open book",
+      "role_summary": "Organization, tracking, and preservation of digital media.",
+      "assets": {
+        "original": "logos/original/mnemon.png",
+        "png_512": "logos/512/mnemon.png",
+        "png_256": "logos/256/mnemon.png",
+        "svg_draft": "logos/svg-draft/mnemon.svg"
+      }
+    }
+  }
+}
